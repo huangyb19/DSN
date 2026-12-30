@@ -1,0 +1,43 @@
+# Local environments, credentials and editor settings
+.env
+.env.*
+!.env.example
+.venv/
+.vscode/
+.idea/
+.DS_Store
+wandb_key.txt
+
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+build/
+dist/
+*.egg
+*.egg-info/
+*.whl
+
+# Local datasets, training runs and profiling output
+data/
+data_ivt/
+checkpoints/
+wandb/
+debug*/
+*.log
+*.pt
+*.pth
+*.ckpt
+*.ncu-rep
+/Approximation/log/
+/DSN/s4/outputs/
+s4_eval/
+/DSN/sequential_cifar/visualization_decay/outputs*
+
+# Local dependencies and scratch files
+causal-conv1d/
+fla/
+/Approximation/plot.py
+projection.ipynb
+
+# Keep vendored SpikingJelly sources, JSON configs and documentation images visible to Git.

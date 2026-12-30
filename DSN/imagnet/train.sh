@@ -1,0 +1,2 @@
+nohup python -m torch.distributed.launch --nproc_per_node=8 --use_env train.py --cos_lr_T 320 --model sew_resnet34 --output-dir ./logs --tb \
+  --print-freq 4096 --amp --cache-dataset --T 1 --lr 0.1 --epoch 320 --data-path /path/to/imagenet --load resnet34-b627a593.pth --tet -b 64 > train_test.log 2>&1 &

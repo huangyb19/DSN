@@ -1,0 +1,4 @@
+gymnasium==0.28.1
+einops==0.6.1
+spikingjelly
+triton

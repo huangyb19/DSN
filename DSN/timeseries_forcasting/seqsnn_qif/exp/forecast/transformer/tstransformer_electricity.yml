@@ -1,0 +1,44 @@
+_base_:
+- ../dataset/electricity.yml
+_custom_imports_:
+- SeqSNN.network
+- SeqSNN.dataset
+- SeqSNN.runner
+
+data:
+  type: TSMSDataset
+  file: data/LSTNet_ts/electricity/electricity.txt
+  # file: /mnt/storage/data/LSTNet_ts/electricity/electricity.txt
+  window: 168
+  horizon: 24
+  normalize: 3
+  raw_label: False
+
+runner:
+  type: ts
+  task: regression
+  optimizer: Adam
+  lr: 0.001
+  weight_decay: 0.0
+  loss_fn: mse
+  metrics: [r2, rse]
+  observe: loss
+  lower_is_better: True
+  max_epoches: 1000
+  early_stop: 30
+  batch_size: 128
+  aggregate: True
+
+network:
+  type: TSTransformer
+  emb_dim: 256
+  emb_type: ""
+  hidden_size: 512
+  dropout: 0.1
+  num_layers: 2
+  num_heads: 8
+  is_bidir: False
+
+runtime:
+  seed: 42
+  output_dir: ./outputs/Tstransformer_horizon=24_electricity

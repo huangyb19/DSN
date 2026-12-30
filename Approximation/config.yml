@@ -1,0 +1,22 @@
+mean: 1.5
+std: 1.0
+timestep: 128
+nodes:
+  - name: hard_reset_ch1
+    tau: 1.33
+    v_reset: 0.0
+  - name: hard_reset_ch2
+    tau: 2.0
+    v_reset: 0.0
+  - name: hard_reset_ch3
+    tau: 4.0
+    v_reset: 0.0
+  - name: soft_reset_ch1
+    tau: 1.33
+    v_reset: None
+  - name: soft_reset_ch2
+    tau: 2.0
+    v_reset: None
+  - name: soft_reset_ch3
+    tau: 4.0
+    v_reset: None

@@ -1,0 +1,14 @@
+{
+  "executor": "/data/lvchangze/miniconda3/envs/snnrl/bin/python main.py",    
+  "cuda": [0, 1, 2, 3],
+  "concurrency": 4,     
+  "cuda_per_task": 1,
+  "configs": {
+    "==base==": [
+      "--seed", [0,42,58],  
+      "--env", ["InvertedDoublePendulum-v4", "HalfCheetah-v4", "Ant-v4", "Hopper-v4", "Walker2d-v4"],     
+      "--spiking_neurons", ["DSN"]
+    ],
+    "==more==": []
+  }
+}

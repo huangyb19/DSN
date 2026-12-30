@@ -1,0 +1,4 @@
+# Include the README figures despite the repository-wide PNG exclusion.
+!/reset_dynamic_decay.png
+!/time_fwd_bwd.png
+!/serial_extrapolation.png

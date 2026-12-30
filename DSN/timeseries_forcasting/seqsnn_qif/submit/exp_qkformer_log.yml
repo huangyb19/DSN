@@ -1,0 +1,72 @@
+description: exp qkformer_log ts
+
+storage:
+  input:
+    storage_account_name: yansenwang
+    container_name: data
+    mount_dir: /mnt/storage
+
+# data:
+#   local_dir: ./data
+#   remote_dir: data
+
+code:
+  local_dir: .
+
+environment:
+  image: amlt-sing/pytorch
+  # registry: japanv100cr.azurecr.io
+  # username: japanv100cr
+  setup:
+  - pip install torch
+  - pip install spikingjelly
+  - pip install protobuf==4.23
+  - pip install utilsd
+  - pip install click
+  - pip install sktime
+  - pip install tqdm
+  - pip install tensorboard
+  - pip install numba
+  - pip install scikit_learn==1.3
+  - pip install spikingjelly
+  - pip install tables
+  - pip install utilsd
+  - pip install snntorch
+  - pip install pandas==2.1
+  # - pip install -U git+https://github.com/sustcsonglin/flash-linear-attention
+  - pip install PyYAML
+  - pip install -e .
+  - pip install markupsafe==2.0.1
+search:
+  job_template:
+    name: exp_qkformer_log_{dataset}_{horizon}_{seed}
+    sku: 32G1-V100
+    sla_tier: standard
+    identity: managed
+    submit_args:
+      env:
+        _AZUREML_SINGULARITY_JOB_UAI: "/subscriptions/c4c534bc-9978-4974-9c87-551f7c5754ef/resourceGroups/msra-sh-aml-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/msra-sh-aml-uai"
+    command:
+    - export MKL_SERVICE_FORCE_INTEL=1
+    - python -m pip install opt_einsum
+    - python -m pip install torch torchvision torchaudio --upgrade
+    - ls
+    - python -m SeqSNN.entry.tsforecast exp/forecast/qkformer/qkformer_log_{dataset}.yml
+      --data.horizon {horizon}
+      --runtime.seed {seed}
+  type: random
+  max_trials: 1000
+  params:
+    - name: dataset
+      spec: discrete
+      values: ["metr-la", "pems-bay", "solar", "electricity"]
+    - name: horizon
+      spec: discrete
+      values: ["6", "24", "48", "96"]
+    - name: seed
+      spec: discrete
+      values: ["41", "42", "43", "44"]
+target:
+  name: msrresrchlab
+  service: sing
+  workspace_name: msra-sh-aml-ws
